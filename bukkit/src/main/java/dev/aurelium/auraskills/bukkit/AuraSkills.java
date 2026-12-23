@@ -166,6 +166,7 @@ public class AuraSkills extends JavaPlugin implements AuraSkillsPlugin {
     private ConfirmManager confirmManager;
     private PresetManager presetManager;
     private PlatformUtil platformUtil;
+    private dev.aurelium.auraskills.bukkit.rewards.custom.CustomRewardManager customRewardManager;
     private BukkitAntiAfkManager antiAfkManager;
     private boolean nbtApiEnabled;
     // For unit tests
@@ -252,6 +253,7 @@ public class AuraSkills extends JavaPlugin implements AuraSkillsPlugin {
         inventoryManager = new InventoryManager(this, Scheduler.createScheduler(this));
         inventoryManager.init();
         rewardManager = new RewardManager(this); // Loaded later
+        customRewardManager = new dev.aurelium.auraskills.bukkit.rewards.custom.CustomRewardManager(this);
         lootManager = new BukkitLootManager(this); // Loaded later
         confirmManager = new ConfirmManager(this);
         CommandRegistrar commandRegistrar = new CommandRegistrar(this);
@@ -452,6 +454,7 @@ public class AuraSkills extends JavaPlugin implements AuraSkillsPlugin {
         pm.registerEvents(new ItemListener(this), this);
         pm.registerEvents(new ArmorListener(configStringList(Option.MODIFIER_ARMOR_EQUIP_BLOCKED_MATERIALS)), this);
         pm.registerEvents(new ArmorModifierListener(this), this);
+        pm.registerEvents(new dev.aurelium.auraskills.bukkit.rewards.custom.CustomRewardListener(this, customRewardManager), this);
         pm.registerEvents(new RegionListener(this), this);
         pm.registerEvents(new RegionBlockListener(this), this);
         pm.registerEvents(new PlayerDeath(this), this);
@@ -481,6 +484,10 @@ public class AuraSkills extends JavaPlugin implements AuraSkillsPlugin {
 
     public BukkitLootManager getLootManager() {
         return lootManager;
+    }
+
+    public dev.aurelium.auraskills.bukkit.rewards.custom.CustomRewardManager getCustomRewardManager() {
+        return customRewardManager;
     }
 
     public RequirementManager getRequirementManager() {

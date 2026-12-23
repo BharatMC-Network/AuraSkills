@@ -265,6 +265,7 @@ public class CommandRegistrar {
         manager.registerCommand(new TraitCommand(plugin));
         manager.registerCommand(new JobsCommand(plugin));
         manager.registerCommand(new AntiAfkCommand(plugin));
+        manager.registerCommand(new dev.aurelium.auraskills.bukkit.commands.ClaimCommand(plugin));
     }
 
     public void registerSkillCommands(PaperCommandManager manager) {
